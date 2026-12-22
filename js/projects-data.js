@@ -100,6 +100,80 @@ const portfolioData = {
             ]
         },
         {
+            title: 'Work Projects',
+            projects: [
+                {
+                    title: 'About these projects',
+                    colorClass: 'tile-tone-06',
+                    fullRow: true,
+                    description: [
+                        'Tools I\'ve built to cut down repetitive tasks at work. They are for internal use, so the source code and the details of how they work aren\'t public.'
+                    ]
+                },
+                {
+                    title: 'CLAS',
+                    url: null,
+                    colorClass: 'tile-tone-07',
+                    languages: ['JavaScript', 'Browser Extension'],
+                    description: [
+                        'Client List Automation System. A Microsoft Edge extension that helps work through a client list for due-diligence research and keeps a record of the findings.'
+                    ],
+                    links: [
+                        { type: 'text', text: 'Internal Tool' }
+                    ]
+                },
+                {
+                    title: 'DART',
+                    url: null,
+                    colorClass: 'tile-tone-08',
+                    languages: ['JavaScript', 'Browser Extension'],
+                    description: [
+                        'Download Automation &amp; Report Tool. A Chrome extension that takes the repetition out of downloading company reports in bulk, keeping the process consistent.'
+                    ],
+                    links: [
+                        { type: 'text', text: 'Internal Tool' }
+                    ]
+                },
+                {
+                    title: 'DASH',
+                    url: null,
+                    colorClass: 'tile-tone-10',
+                    languages: ['JavaScript', 'Browser Extension'],
+                    description: [
+                        'Directorship Automation &amp; Search Handler. A browser extension that gathers the directorship reports needed for related parties checks.'
+                    ],
+                    links: [
+                        { type: 'text', text: 'Internal Tool' }
+                    ]
+                },
+                {
+                    title: 'CHAS',
+                    url: null,
+                    colorClass: 'tile-tone-11',
+                    languages: ['JavaScript', 'Browser Extension'],
+                    description: [
+                        'Companies House Automation System. A Chrome extension that collects company documents and search evidence for one or more companies at a time.'
+                    ],
+                    links: [
+                        { type: 'text', text: 'Internal Tool' }
+                    ]
+                },
+                {
+                    title: 'Related Parties Summary',
+                    url: null,
+                    colorClass: 'tile-tone-12',
+                    fullRow: true,
+                    languages: ['Excel', 'VBA'],
+                    description: [
+                        'An Excel macro that brings director, shareholder and person with significant control (PSC) information together into a single summary of related parties.'
+                    ],
+                    links: [
+                        { type: 'text', text: 'Internal Tool' }
+                    ]
+                }
+            ]
+        },
+        {
             title: 'Games',
             projects: [
                 {
