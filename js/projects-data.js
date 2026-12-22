@@ -347,7 +347,7 @@ const portfolioData = {
                 },
                 {
                     title: "Cuddles' Memories",
-                    url: 'https://vrchat.com/home/launch?worldId=wrld_e2fa9d6b-4ee8-4bc8-bfd2-25892d4dd0a3',
+                    url: 'https://vrchat.com/home/world/wrld_e2fa9d6b-4ee8-4bc8-bfd2-25892d4dd0a3',
                     colorClass: 'tile-tone-13',
                     languages: ['Unity3D', 'UdonSharp'],
                     date: '2020/10/18',
@@ -359,7 +359,7 @@ const portfolioData = {
                         'The world is a small gallery with different rooms. The world is still up and running in VRChat, but I no longer maintain it as I\'ve moved on to other projects and worlds. However, you can still visit the world and check it out if you like!'
                     ],
                     links: [
-                        { type: 'link', text: 'View World', url: 'https://vrchat.com/home/launch?worldId=wrld_e2fa9d6b-4ee8-4bc8-bfd2-25892d4dd0a3' }
+                        { type: 'link', text: 'View World', url: 'https://vrchat.com/home/world/wrld_e2fa9d6b-4ee8-4bc8-bfd2-25892d4dd0a3' }
                     ]
                 }
             ]
