@@ -73,7 +73,7 @@ const portfolioData = {
                     colorClass: 'tile-tone-06',
                     languages: ['HTML', 'CSS', 'JavaScript'],
                     description: [
-                        'Nothing special, its just this website you\'re looking at right now where I display the projects I\'m looking to share with everyone. The source code for this website is available on GitHub.'
+                        'Nothing special, it\'s just this website you\'re looking at right now where I display the projects I\'m looking to share with everyone. The source code for this website is available on GitHub.'
                     ],
                     links: [
                         { type: 'link', text: 'Source Code', url: 'https://github.com/MythicalCuddles/melissabrennan.dev' }
@@ -209,7 +209,7 @@ const portfolioData = {
                     languages: ['Godot', 'GDScript', 'Aseprite', 'GAME-JAM'],
                     date: '2026/02/21',
                     content: [
-                        { type: 'image', src: 'images/where_the_trail_ends.png', alt: '' }
+                        { type: 'image', src: 'images/where_the_trail_ends.png', alt: 'A wooden sign reading "The Trail Ends Here" in a cartoon forest' }
                     ],
                     description: [
                         'Your friend vanished after claiming they found something beyond the end of a forest trail. Now you’re standing at the same sign - “TRAIL ENDS HERE” - except the path doesn’t stop. By slipping between two overlapping realities, you uncover a version of the forest that shouldn’t exist… and something that has been waiting there longer than you realise.',
@@ -285,7 +285,7 @@ const portfolioData = {
                     colorClass: 'tile-tone-10',
                     fullRow: true,
                     description: [
-                        'This whole section will be covering the creations I\'ve made in Unity3D to work along with the VRChat world. VRChat is a free game which you can download from Steam or the Oculus store, which allows the players to be in complete control of the content creation on the game. The game can be played on desktop or in Virtual Reality. I\'ve launched a couple of worlds, working on a few more and helped out in a few. You can view them here.'
+                        'This whole section will be covering the creations I\'ve made in Unity3D to work along with the VRChat world. VRChat is a free game which you can download from Steam or the Meta Store, which allows the players to be in complete control of the content creation on the game. The game can be played on desktop or in Virtual Reality. I\'ve launched a couple of worlds, working on a few more and helped out in a few. You can view them here.'
                     ],
                     links: [
                         { type: 'link', text: 'VRChat Homepage', url: 'https://vrchat.com' },
@@ -296,14 +296,14 @@ const portfolioData = {
                     title: 'The Lustful Wenches',
                     url: 'https://vrchat.com/home/launch?worldId=wrld_65aed793-367d-4251-8f33-aecd46243c0d',
                     colorClass: 'tile-tone-11',
-                    languages: ['Unity3D', 'Udon(Sharp)'],
+                    languages: ['Unity3D', 'UdonSharp'],
                     date: '2022/02/18',
                     content: [
-                        { type: 'image', src: 'images/vrchat_lustfulwenches.png', alt: '' }
+                        { type: 'image', src: 'images/vrchat_lustfulwenches.png', alt: 'Candlelit tavern with wooden tables, stools, a bar and a notice board' }
                     ],
                     description: [
-                        'A tavern styled world for friends to travel to and chill. The world settings was developed by myself using a mix of C#, Udon and UdonSharp and include features such as toggling different mirrors, gameobjects and allowing for users to interact with colliders etc.',
-                        'These scripts will be published on GitHub when completed and be used in the next collab project where additional scripts will be able to be implemented too. Plans to create a DnD themed world from this are in the works, along with scripts to have the world run smoothly.'
+                        'A tavern styled world for friends to travel to and chill. The world settings were developed by myself using a mix of C#, Udon and UdonSharp and include features such as toggling different mirrors and game objects, and allowing users to interact with colliders.',
+                        'There are no plans for a new public build of this world.'
                     ],
                     links: [
                         { type: 'link', text: 'View World', url:'https://vrchat.com/home/launch?worldId=wrld_65aed793-367d-4251-8f33-aecd46243c0d' }
@@ -313,14 +313,14 @@ const portfolioData = {
                     title: 'A State of Trance Studio',
                     url: 'https://vrchat.com/home/world/wrld_fb9d5d2f-caaf-4fc0-a071-f058f2759e95',
                     colorClass: 'tile-tone-04',
-                    languages: ['Unity3D', 'Udon(Sharp)', 'Blender'],
+                    languages: ['Unity3D', 'UdonSharp', 'Blender'],
                     date: '2023/11/11',
                     content: [
-                        { type: 'image', src: 'images/vrchat_asot.png', alt: '' }
+                        { type: 'image', src: 'images/vrchat_asot.png', alt: 'Studio with a row of DJ decks and a mixer, desks with monitors and hanging speakers' }
                     ],
                     description: [
-                        'Radio office based of A State of Trance',
-                        'This world is definitely still a work in progress, but includes some features to allow for livestreaming to take place. The storage room door isn\'t added however the wall is walkthrough which will allow access to stream camera bubbles along with a pickup camera which also has a stream camera bubble',
+                        'Radio office based on A State of Trance.',
+                        'This world is definitely still a work in progress, but includes some features to allow for livestreaming to take place. The storage room door isn\'t added, however you can walk through the wall to access the stream camera bubbles, along with a pickup camera which also has a stream camera bubble.',
                     ],
                     links: [
                         { type: 'link', text: 'View World', url:'https://vrchat.com/home/world/wrld_fb9d5d2f-caaf-4fc0-a071-f058f2759e95' }
@@ -333,11 +333,11 @@ const portfolioData = {
                     languages: ['Unity3D'],
                     date: '2021/11/19',
                     content: [
-                        { type: 'image', src: 'images/vrchat_m4paintings.png', alt: '' },
-                        { type: 'image', src: 'images/unity_m4paintings.png', alt: '' }
+                        { type: 'image', src: 'images/vrchat_m4paintings.png', alt: 'Dark panelled hall in Murder 4 with a staircase and custom paintings on the walls' },
+                        { type: 'image', src: 'images/unity_m4paintings.png', alt: 'Unity editor showing the painting planes placed around an empty scene' }
                     ],
                     description: [
-                        'Murder 4 Paintings is an avatar prefab available over on my Discord. The prefab is attached to a private avatar in unity and uploaded to VRChat, allowing for the user to change the paintings in the popular game world known as Murder 4.',
+                        'Murder 4 Paintings is an avatar prefab available over on my Discord. The prefab is attached to a private avatar in Unity and uploaded to VRChat, allowing for the user to change the paintings in the popular game world known as Murder 4.',
                         'The asset takes advantage of world constraints and parent constraints in Unity, allowing for planes to be placed at specific points in the world to cover the paintings seen in the world.'
                     ],
                     links: [
@@ -349,17 +349,17 @@ const portfolioData = {
                     title: "Cuddles' Memories",
                     url: 'https://vrchat.com/home/launch?worldId=wrld_e2fa9d6b-4ee8-4bc8-bfd2-25892d4dd0a3',
                     colorClass: 'tile-tone-13',
-                    languages: ['Unity3D', 'Udon/UdonSharp'],
+                    languages: ['Unity3D', 'UdonSharp'],
                     date: '2020/10/18',
                     content: [
-                        { type: 'image', src: 'images/vrchat_cuddlesmemories.png', alt: '' }
+                        { type: 'image', src: 'images/vrchat_cuddlesmemories.png', alt: 'Gallery world with dark walls, framed pictures and a sign reading "The Gallery"' }
                     ],
                     description: [
-                        'Cuddles\' Memories was the first world I publically released in VRChat with showcases how Unity\'s Pro-Builder can be used to build a world. I also created different scripts to toggle systems such as the world\'s mirror, providing different options and toggle other portals.',
+                        'Cuddles\' Memories was the first world I publicly released in VRChat, which showcases how Unity\'s Pro-Builder can be used to build a world. I also created different scripts to toggle systems such as the world\'s mirror, providing different options, and to toggle other portals.',
                         'The world is a small gallery with different rooms. The world is still up and running in VRChat, but I no longer maintain it as I\'ve moved on to other projects and worlds. However, you can still visit the world and check it out if you like!'
                     ],
                     links: [
-                        { type: 'text', text: 'View World' }
+                        { type: 'link', text: 'View World', url: 'https://vrchat.com/home/launch?worldId=wrld_e2fa9d6b-4ee8-4bc8-bfd2-25892d4dd0a3' }
                     ]
                 }
             ]
@@ -463,8 +463,8 @@ const portfolioData = {
                     colorClass: 'tile-tone-20',
                     languages: ['CMS', 'HTML', 'CSS'],
                     description: [
-                        "Gender Essence was one of my first websites I helped get online using a Content Management System (CMS). The use of the CMS allowed for the client to go on at a later time and alter the content of the websites to her liking, allowing for the website to show up to date information which best suited her company.",
-                        "My work done with Gender Essence provided me with my first insight to CMS and the power they're able to deliver to easily build websites and modify the content on the website."
+                        "Gender Essence was one of my first websites I helped get online using a Content Management System (CMS). The use of the CMS allowed for the client to go on at a later time and alter the content of the website to her liking, allowing for the website to show up to date information which best suited her company.",
+                        "My work done with Gender Essence provided me with my first insight into CMS and the power they're able to deliver to easily build websites and modify the content on the website."
                     ],
                     links: [
                         { type: 'link', text: 'Wayback Machine', url: 'https://web.archive.org/web/20201130101037/http://genderessence.org.uk/' }
@@ -487,11 +487,12 @@ const portfolioData = {
                     title: 'Book Loaning System',
                     url: 'https://github.com/MythicalCuddles/Book-Loaning-System',
                     colorClass: 'tile-tone-24',
-                    languages: ['100% 🏆', 'Java'],
+                    headerNote: '🏆 Scored 100%',
+                    languages: ['Java'],
                     date: '2017/12/18',
                     description: [
                         'COM187 Software Development II Coursework 3 - A system for a primary school class that records which fiction and non-fiction books are lent out to the pupils.',
-                        "Since submitting the project, I've continued to work on this project. The source code will have new changes and isn't an actual repersentation of the submitted version. You can view the submitted version below along with the updated source code."
+                        "Since submitting the project, I've continued to work on this project. The source code will have new changes and isn't an actual representation of the submitted version. You can view the submitted version below along with the updated source code."
                     ],
                     links: [
                         { type: 'link', text: 'Submitted Version', url: 'https://github.com/MythicalCuddles/Book-Loaning-System/releases/tag/1.0' }
@@ -515,8 +516,8 @@ const portfolioData = {
                     languages: ['C++'],
                     date: '2019/12/12',
                     description: [
-                        'COM357 Coursework - A quiz game filled with multiple-choice questions aiming to access the players knowledge of C++. The player is able to enter their name and select an avatar before begining the game.',
-                        "This projects source code is currently in a private repository as I'm still working on the ReadMe file for the project. As soon as I've published that, the source code link will be updated above."
+                        'COM357 Coursework - A quiz game filled with multiple-choice questions aiming to assess the player\'s knowledge of C++. The player is able to enter their name and select an avatar before beginning the game.',
+                        "This project's source code is currently in a private repository as I'm still working on the ReadMe file for the project. As soon as I've published that, the source code link will be updated above."
                     ]
                 },
                 {
@@ -535,7 +536,7 @@ const portfolioData = {
                     colorClass: 'tile-tone-28',
                     languages: ['Java'],
                     description: [
-                        'COM186 & COM187 Software Development - An asortment of practical work I\'ve done from these two modules.'
+                        'COM186 & COM187 Software Development - An assortment of practical work I\'ve done from these two modules.'
                     ]
                 },
                 {
@@ -553,7 +554,7 @@ const portfolioData = {
                     colorClass: 'tile-tone-30',
                     languages: ['Assembly'],
                     description: [
-                        'COM181 Computer Hardware Coursework - This is the coursework I did for Computer Hardware, which contains an Binary Adder Circuit as Assignment 1 and a Decimal to Roman Numerals Converter as Assignment 2.'
+                        'COM181 Computer Hardware Coursework - This is the coursework I did for Computer Hardware, which contains a Binary Adder Circuit as Assignment 1 and a Decimal to Roman Numerals Converter as Assignment 2.'
                     ]
                 }
             ]
