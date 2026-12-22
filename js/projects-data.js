@@ -100,6 +100,104 @@ const portfolioData = {
             ]
         },
         {
+            title: 'Work Projects',
+            projects: [
+                {
+                    title: 'About these projects',
+                    colorClass: 'tile-tone-06',
+                    fullRow: true,
+                    description: [
+                        'Tools I\'ve built to cut down repetitive tasks at work. They are for internal use, so the source code and the details of how they work aren\'t public.'
+                    ]
+                },
+                {
+                    title: 'CLAS',
+                    url: null,
+                    colorClass: 'tile-tone-07',
+                    languages: ['JavaScript', 'Browser Extension'],
+                    description: [
+                        'Client List Automation System. A Microsoft Edge extension that helps work through a client list for due-diligence research and keeps a record of the findings.'
+                    ],
+                    links: [
+                        { type: 'text', text: 'Internal Tool' }
+                    ]
+                },
+                {
+                    title: 'DART',
+                    url: null,
+                    colorClass: 'tile-tone-08',
+                    languages: ['JavaScript', 'Browser Extension'],
+                    description: [
+                        'Download Automation &amp; Report Tool. A Chrome extension that takes the repetition out of downloading company reports in bulk, keeping the process consistent.'
+                    ],
+                    links: [
+                        { type: 'text', text: 'Internal Tool' }
+                    ]
+                },
+                {
+                    title: 'DASH',
+                    url: null,
+                    colorClass: 'tile-tone-10',
+                    languages: ['JavaScript', 'Browser Extension'],
+                    description: [
+                        'Directorship Automation &amp; Search Handler. A browser extension that gathers the directorship reports needed for related parties checks.'
+                    ],
+                    links: [
+                        { type: 'text', text: 'Internal Tool' }
+                    ]
+                },
+                {
+                    title: 'CHAS',
+                    url: null,
+                    colorClass: 'tile-tone-11',
+                    languages: ['JavaScript', 'Browser Extension'],
+                    description: [
+                        'Companies House Automation System. A Chrome extension that collects company documents and search evidence for one or more companies at a time.'
+                    ],
+                    links: [
+                        { type: 'text', text: 'Internal Tool' }
+                    ]
+                },
+                {
+                    title: 'CHRNOL',
+                    url: null,
+                    colorClass: 'tile-tone-12',
+                    languages: ['JavaScript', 'Browser Extension'],
+                    description: [
+                        'Companies House company finder. A Microsoft Edge extension that looks up UK company numbers for a list of company names and highlights the matches that need a second look.'
+                    ],
+                    links: [
+                        { type: 'text', text: 'Internal Tool' }
+                    ]
+                },
+                {
+                    title: 'Related Parties Summary',
+                    url: null,
+                    colorClass: 'tile-tone-13',
+                    languages: ['Excel', 'VBA'],
+                    description: [
+                        'An Excel macro that brings director, shareholder and person with significant control (PSC) information together into a single summary of related parties.'
+                    ],
+                    links: [
+                        { type: 'text', text: 'Internal Tool' }
+                    ]
+                },
+                {
+                    title: 'Batch Investment Confirmations',
+                    url: null,
+                    colorClass: 'tile-tone-14',
+                    fullRow: true,
+                    languages: ['Word', 'Outlook', 'VBA'],
+                    description: [
+                        'A set of Word and Outlook macros that prepare investment confirmation requests in batches, from the individual documents to draft emails ready for review.'
+                    ],
+                    links: [
+                        { type: 'text', text: 'Internal Tool' }
+                    ]
+                }
+            ]
+        },
+        {
             title: 'Games',
             projects: [
                 {
@@ -119,6 +217,61 @@ const portfolioData = {
                     ],
                     links: [
                         { type: 'link', text: 'View on Itch.IO', url:'https://mythicalcuddles.itch.io/where-the-trail-ends' }
+                    ]
+                }
+            ]
+        },
+        {
+            title: 'Stationeers Mods & Tools',
+            projects: [
+                {
+                    title: 'Better Chat UI',
+                    url: 'https://github.com/MythicalCuddles/StationeersBetterChatUIMod',
+                    colorClass: 'tile-tone-14',
+                    languages: ['C#', 'Stationeers Mod', 'Fork & Collaboration'],
+                    description: [
+                        'A client-side mod that makes Stationeers multiplayer chat persistent and easier to read. Originally created by JacksonTheMaster.',
+                        'My additions include player colours, day count and days alive in the chat, join and leave pings, and more configuration options.'
+                    ],
+                    links: [
+                        { type: 'link', text: 'Source Code', url: 'https://github.com/MythicalCuddles/StationeersBetterChatUIMod', icon: 'fab fa-github' }
+                    ]
+                },
+                {
+                    title: 'Stationpedia Ascended',
+                    url: 'https://github.com/MythicalCuddles/StationpediaAscended',
+                    colorClass: 'tile-tone-15',
+                    languages: ['C#', 'Stationeers Mod', 'Fork & Collaboration'],
+                    description: [
+                        'A mod that enhances the in-game Stationpedia with tooltips, bug fixes and quality of life improvements. Originally created by FlorpyDorpinator.',
+                        'My changes include exporting Stationpedia pages to Markdown and WikiText, and fixes for guide search results and the Station Planner shortcut.'
+                    ],
+                    links: [
+                        { type: 'link', text: 'Source Code', url: 'https://github.com/MythicalCuddles/StationpediaAscended', icon: 'fab fa-github' }
+                    ]
+                },
+                {
+                    title: 'Stationeers Recipe Generator',
+                    url: 'https://github.com/MythicalCuddles/Stationeers-Recipe-Generator',
+                    colorClass: 'tile-tone-16',
+                    languages: ['Python'],
+                    description: [
+                        'A Python script that builds the craftable items table for the Stationeers wiki from the game&#39;s own data files.'
+                    ],
+                    links: [
+                        { type: 'link', text: 'Source Code', url: 'https://github.com/MythicalCuddles/Stationeers-Recipe-Generator', icon: 'fab fa-github' }
+                    ]
+                },
+                {
+                    title: 'Reference ID Inspector',
+                    url: 'https://github.com/MythicalCuddles/Stationeers-Reference-Inspector',
+                    colorClass: 'tile-tone-17',
+                    languages: ['C#', 'Stationeers Mod'],
+                    description: [
+                        'A read-only overlay mod for finding and inspecting objects in the world, with a heatmap to help track down areas of local lag.'
+                    ],
+                    links: [
+                        { type: 'link', text: 'Source Code', url: 'https://github.com/MythicalCuddles/Stationeers-Reference-Inspector', icon: 'fab fa-github' }
                     ]
                 }
             ]
