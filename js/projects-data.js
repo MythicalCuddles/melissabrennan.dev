@@ -294,7 +294,7 @@ const portfolioData = {
                 },
                 {
                     title: 'The Lustful Wenches',
-                    url: 'https://vrchat.com/home/launch?worldId=wrld_65aed793-367d-4251-8f33-aecd46243c0d',
+                    url: 'https://vrchat.com/home/world/wrld_65aed793-367d-4251-8f33-aecd46243c0d',
                     colorClass: 'tile-tone-11',
                     languages: ['Unity3D', 'UdonSharp'],
                     date: '2022/02/18',
@@ -306,7 +306,7 @@ const portfolioData = {
                         'There are no plans for a new public build of this world.'
                     ],
                     links: [
-                        { type: 'link', text: 'View World', url:'https://vrchat.com/home/launch?worldId=wrld_65aed793-367d-4251-8f33-aecd46243c0d' }
+                        { type: 'link', text: 'View World', url:'https://vrchat.com/home/world/wrld_65aed793-367d-4251-8f33-aecd46243c0d' }
                     ]
                 },
                 {
