@@ -181,6 +181,19 @@ const portfolioData = {
                     links: [
                         { type: 'text', text: 'Internal Tool' }
                     ]
+                },
+                {
+                    title: 'Batch Investment Confirmations',
+                    url: null,
+                    colorClass: 'tile-tone-14',
+                    fullRow: true,
+                    languages: ['Word', 'Outlook', 'VBA'],
+                    description: [
+                        'A set of Word and Outlook macros that prepare investment confirmation requests in batches, from the individual documents to draft emails ready for review.'
+                    ],
+                    links: [
+                        { type: 'text', text: 'Internal Tool' }
+                    ]
                 }
             ]
         },
