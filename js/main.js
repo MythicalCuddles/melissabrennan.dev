@@ -1,11 +1,15 @@
 // melissabrennan.dev - portfolio renderer
+// Field reference: https://docs.mythicalcuddl.es/docs/guides/portfolio-projects
 
 document.addEventListener('DOMContentLoaded', async () => {
     try {
         renderSocialLinks();
+        renderRecent();
         renderPortfolio();
-        hideJsWarning();
+        setUpToolbar();
+        scrollToHash();
         await renderGithubProjects();
+        refreshToolbar();
     } catch (error) {
         console.error('Failed to render portfolio content.', error);
         showJsWarning();
@@ -31,7 +35,9 @@ async function renderGithubProjects() {
     status.classList.add('githubStatus');
     status.textContent = 'Loading public projects from GitHub…';
     tileContainer.appendChild(status);
+    categoryNode.id = uniqueId(config.categoryTitle);
     contentRoot.appendChild(categoryNode);
+    addCategoryLink(categoryNode, config.categoryTitle);
 
     try {
         const response = await fetch(`https://api.github.com/users/${encodeURIComponent(config.username)}/repos?per_page=100&sort=pushed`, {
@@ -110,18 +116,9 @@ function buildGithubFallback(username, message) {
     return fallback;
 }
 
-function hideJsWarning() {
-    const warning = document.querySelector('[data-js-warning]');
-    if (warning) {
-        warning.classList.add('is-hidden');
-    }
-}
-
 function showJsWarning() {
     const warning = document.querySelector('[data-js-warning]');
-    if (warning) {
-        warning.classList.remove('is-hidden');
-    }
+    if (warning) warning.hidden = false;
 }
 
 function renderSocialLinks() {
@@ -135,6 +132,7 @@ function renderSocialLinks() {
             anchor.classList.add(link.colorClass);
         }
         anchor.target = '_BLANK';
+        anchor.rel = 'noopener';
         anchor.href = link && link.url ? link.url : '#';
         anchor.innerHTML = `<i class="${link.icon}"></i> ${link.label}`;
         socialContainer.appendChild(anchor);
@@ -155,9 +153,12 @@ function renderPortfolio() {
         }
 
         heading.textContent = category.title;
+        categoryNode.id = uniqueId(category.title);
+        addCategoryLink(categoryNode, category.title);
 
         category.projects.forEach((project) => {
             const tile = buildTile(project);
+            tile.id = uniqueId(project.title);
             tileContainer.appendChild(tile);
         });
 
@@ -168,25 +169,27 @@ function renderPortfolio() {
 function buildTile(project) {
     const tile = cloneTemplate('tile-template');
     const button = tile.querySelector('.tileButton');
-    let title = tile.querySelector('.tileTitle') || tile.querySelector('h3');
-    const languagesLine = tile.querySelector('.tileLanguages');
+    const title = tile.querySelector('.tileTitle');
+    const media = tile.querySelector('.tileMedia');
+    const languageList = tile.querySelector('.tileLanguages');
     const time = tile.querySelector('time');
     const headerNote = tile.querySelector('.tileHeaderNote');
     const contentContainer = tile.querySelector('.tileContent');
     const linkList = tile.querySelector('.tileLinks');
-
-    if (!button || !languagesLine || !time || !headerNote || !contentContainer || !linkList) {
-        return tile;
-    }
-
-    if (!title) {
-        title = document.createElement('h3');
-        title.classList.add('tileTitle');
-        button.prepend(title);
-    }
+    const images = getImages(project);
+    const languages = project.languages || [];
 
     if (project.fullRow) {
         tile.classList.add('fullRow');
+    }
+
+    // A full-row tile with nothing but text introduces its category.
+    if (project.fullRow && !project.url && !languages.length && !project.date && !images.length) {
+        tile.classList.add('isNote');
+    }
+
+    if (project.colorClass) {
+        tile.classList.add(project.colorClass);
     }
 
     title.textContent = project.title;
@@ -194,18 +197,33 @@ function buildTile(project) {
     if (project.url) {
         button.href = project.url;
         button.target = '_BLANK';
-    } else {
-        button.removeAttribute('href');
+        button.rel = 'noopener';
     }
 
-    if (project.colorClass) {
-        button.classList.add(project.colorClass);
+    images.forEach((block) => {
+        const anchor = document.createElement('a');
+        anchor.href = block.src;
+        anchor.target = '_blank';
+        anchor.rel = 'noopener';
+        anchor.appendChild(buildImage(block, project.title));
+        media.appendChild(anchor);
+    });
+
+    if (images.length) {
+        tile.classList.add('hasMedia');
+    } else {
+        media.remove();
     }
 
-    if (project.languages && project.languages.length) {
-        languagesLine.textContent = project.languages.join(' • ');
+    tile.dataset.languages = JSON.stringify(languages);
+    if (languages.length) {
+        languages.forEach((language) => {
+            const item = document.createElement('li');
+            item.textContent = language;
+            languageList.appendChild(item);
+        });
     } else {
-        languagesLine.remove();
+        languageList.remove();
     }
 
     if (project.date) {
@@ -219,23 +237,6 @@ function buildTile(project) {
         headerNote.innerHTML = project.headerNote;
     } else {
         headerNote.remove();
-    }
-
-    if (project.content) {
-        project.content.forEach((block) => {
-            if (block.type === 'image') {
-                const paragraph = document.createElement('p');
-                const anchor = document.createElement('a');
-                anchor.href = block.src;
-                anchor.target = '_blank';
-                const image = document.createElement('img');
-                image.src = block.src;
-                image.alt = block && block.alt ? block.alt : '';
-                anchor.appendChild(image);
-                paragraph.appendChild(anchor);
-                contentContainer.appendChild(paragraph);
-            }
-        });
     }
 
     if (project.description) {
@@ -255,6 +256,7 @@ function buildTile(project) {
                 case 'link': {
                     const anchor = document.createElement('a');
                     anchor.target = '_BLANK';
+                    anchor.rel = 'noopener';
                     anchor.href = item && item.url ? item.url : '#';
                     anchor.classList.add('tileLinkButton');
 
@@ -309,14 +311,150 @@ function cloneTemplate(templateId) {
     return template.content.firstElementChild.cloneNode(true);
 }
 
+// Reads the date parts directly so the day never shifts with the visitor's time zone.
+// A day of 00 means only the month is known; anything unrecognised is shown as written.
 function formatDate(rawDate) {
-    const parsed = new Date(rawDate);
-    if (Number.isNaN(parsed)) {
-        return rawDate;
-    }
+    const match = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/.exec(rawDate);
+    if (!match) return rawDate;
 
-    const day = `${parsed.getDate()}`.padStart(2, '0');
-    const month = `${parsed.getMonth() + 1}`.padStart(2, '0');
-    const year = parsed.getFullYear();
-    return `${day}-${month}-${year}`;
+    const [year, month, day] = match.slice(1).map(Number);
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    if (month < 1 || month > 12) return rawDate;
+    return `${day ? `${day} ` : ''}${months[month - 1]} ${year}`;
+}
+
+function getImages(project) {
+    return (project.content || []).filter((block) => block.type === 'image');
+}
+
+function buildImage(block, fallbackAlt) {
+    const image = document.createElement('img');
+    image.src = block.src;
+    image.alt = block.alt || fallbackAlt;
+    image.loading = 'lazy';
+    return image;
+}
+
+const usedIds = new Set(['main', 'contact']);
+
+function uniqueId(text) {
+    const base = String(text).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
+    let id = base;
+    for (let n = 2; usedIds.has(id); n += 1) id = `${base}-${n}`;
+    usedIds.add(id);
+    return id;
+}
+
+// Home page: the three newest dated projects that have an image.
+function renderRecent() {
+    const section = document.querySelector('[data-recent]');
+    if (!section || typeof portfolioData === 'undefined') return;
+
+    // Work through every project in page order so the ids match those on projects.html.
+    const entries = [];
+    portfolioData.categories.forEach((category) => {
+        uniqueId(category.title);
+        category.projects.forEach((project) => {
+            entries.push({ project, id: uniqueId(project.title) });
+        });
+    });
+
+    const time = (entry) => Date.parse(entry.project.date.replace(/\//g, '-').replace(/-00$/, '-01')) || 0;
+    const recent = entries
+        .filter(({ project }) => project.date && getImages(project).length)
+        .sort((a, b) => time(b) - time(a))
+        .slice(0, 3);
+    if (!recent.length) return;
+
+    recent.forEach(({ project, id }) => {
+        const card = document.createElement('a');
+        card.className = 'recentCard';
+        card.href = `projects.html#${id}`;
+        const title = document.createElement('h3');
+        title.textContent = project.title;
+        const meta = document.createElement('p');
+        meta.textContent = formatDate(project.date);
+        card.append(buildImage(getImages(project)[0], project.title), title, meta);
+        section.querySelector('.recentGrid').appendChild(card);
+    });
+    section.hidden = false;
+}
+
+function addCategoryLink(categoryNode, title) {
+    const nav = document.querySelector('.categoryNav');
+    if (!nav) return;
+    const link = document.createElement('a');
+    link.href = `#${categoryNode.id}`;
+    link.textContent = title;
+    nav.appendChild(link);
+}
+
+function setUpToolbar() {
+    const toolbar = document.querySelector('[data-toolbar]');
+    if (!toolbar) return;
+    toolbar.querySelector('[data-language-filter]').addEventListener('change', applyFilter);
+    toolbar.hidden = false;
+    refreshToolbar();
+}
+
+// Rebuilds the language list from whatever tiles are on the page, including GitHub ones.
+function refreshToolbar() {
+    const select = document.querySelector('[data-language-filter]');
+    if (!select) return;
+
+    const names = new Set();
+    document.querySelectorAll('.tile').forEach((tile) => {
+        JSON.parse(tile.dataset.languages).forEach((name) => names.add(name));
+    });
+
+    const chosen = select.value;
+    select.length = 1;
+    [...names].sort((a, b) => a.localeCompare(b)).forEach((name) => select.add(new Option(name, name)));
+    select.value = chosen;
+    applyFilter();
+}
+
+function applyFilter() {
+    const select = document.querySelector('[data-language-filter]');
+    const chosen = select.value;
+    let shown = 0;
+
+    document.querySelectorAll('.category').forEach((category) => {
+        let matches = 0;
+        category.querySelectorAll('.tile').forEach((tile) => {
+            tile.hidden = Boolean(chosen) && !JSON.parse(tile.dataset.languages).includes(chosen);
+            if (!tile.hidden) matches += 1;
+        });
+        category.querySelectorAll('.githubFallback, .categoryIntroduction').forEach((node) => {
+            node.hidden = Boolean(chosen) && !matches;
+        });
+        category.hidden = Boolean(chosen) && !matches;
+        const link = document.querySelector(`.categoryNav a[href="#${category.id}"]`);
+        if (link) link.hidden = category.hidden;
+        shown += matches;
+        fillRows(category);
+    });
+
+    document.querySelector('[data-filter-status]').textContent = chosen ? `${shown} projects built with ${chosen}` : '';
+}
+
+// Stretches a tile that would otherwise sit alone in a two-column row.
+function fillRows(category) {
+    let alone = null;
+    category.querySelectorAll('.tile:not([hidden])').forEach((tile) => {
+        tile.classList.remove('isWide');
+        if (tile.matches('.fullRow, .hasMedia')) {
+            if (alone) alone.classList.add('isWide');
+            alone = null;
+        } else {
+            alone = alone ? null : tile;
+        }
+    });
+    if (alone) alone.classList.add('isWide');
+}
+
+// Tiles are created by script, so the browser cannot jump to them on its own.
+function scrollToHash() {
+    const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView();
 }

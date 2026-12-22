@@ -1,87 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="theme-color" content="#17141f">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Projects | Melissa Brennan</title>
+    <meta name="description" content="Websites, work tools, games, mods, VRChat worlds, DJ sets and older projects by Melissa Brennan.">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://melissabrennan.dev/projects.html">
+    <meta property="og:title" content="Projects | Melissa Brennan">
+    <meta property="og:description" content="Websites, work tools, games, mods, VRChat worlds, DJ sets and older projects by Melissa Brennan.">
+    <meta property="og:image" content="https://melissabrennan.dev/images/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Melissa Brennan: websites, tools, games and VRChat worlds">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#a52a67">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css?version=7">
+    <script src="js/projects-data.js" defer></script>
+    <script src="js/main.js?version=7" defer></script>
+</head>
+<body class="projectsPage">
+    <a class="skipLink" href="#main">Skip to content</a>
 
-        <title>Projects // Melissa Brennan</title>
+    <header class="siteHeader wrap">
+        <a class="siteName" href="index.html">Melissa Brennan</a>
+        <nav aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="projects.html" aria-current="page">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-        <link rel="stylesheet" href="css/style.css?version=6">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
-        
-        <script src="js/projects-data.js" defer></script>
-        <script src="js/main.js" defer></script>
-    </head>
-    <body>
-        <a class="skipLink" href="#portfolio">Skip to project list</a>
-        <div id="container">
-            <aside class="profilePanel">
-                <header id="topContent">
-                    <p class="eyebrow"><span aria-hidden="true"></span> Portfolio</p>
-                    <h1 id="pageTitle">Melissa<br>Brennan</h1>
-                    <p class="introText">Projects, virtual worlds, games, music and experiments from MythicalCuddles.</p>
-                    <nav class="siteNav" aria-label="Primary navigation">
-                        <a href="index.html">About</a>
-                        <a href="projects.html" aria-current="page">Projects</a>
-                    </nav>
-                </header>
+    <main id="main" class="wrap">
+        <section class="pageTop">
+            <h1>Projects</h1>
+            <p>Things I've made, at work, at home and at university.</p>
+        </section>
 
-                <section class="socialSection" aria-labelledby="social-heading">
-                    <h2 class="sectionHeading" id="social-heading">Find me online</h2>
-                    <div id="socialPills" data-social-container></div>
-                </section>
-            </aside>
-
-            <main class="mainContent" id="portfolio">
-                <header class="workHeader">
-                    <p class="eyebrow"><span aria-hidden="true"></span> Selected work</p>
-                    <p>Explore my websites, work projects, games, VRChat worlds, DJ sets and personal projects.</p>
-                </header>
-
-                <div class="jsWarning" data-js-warning>
-                    <h2>JavaScript required</h2>
-                    <p>
-                        This portfolio needs JavaScript to load projects and categories. Please enable JavaScript in your browser and reload the page.
-                    </p>
-                </div>
-
-                <div data-portfolio></div>
-            </main>
-
-            <footer id="footer">
-                <span id="footCenter">
-                    <!--Background pattern from <a target="_BLANK" href="https://www.toptal.com/designers/subtlepatterns/">Toptal Subtle Patterns</a>
-                    <br>--> <!-- background not used in flat style changes. -->
-                    <a target="_BLANK" href="https://melissabrennan.dev">melissabrennan.dev</a> •
-                    <a target="_BLANK" href="https://mythicalcuddl.es">mythicalcuddl.es</a>
-                    <br>
-                    <a target="_BLANK" href="https://github.com/MythicalCuddles/melissabrennan.dev">Source Code</a>
-                </span>
-            </footer>
+        <div class="toolbar" data-toolbar hidden>
+            <nav class="categoryNav" aria-label="Project categories"></nav>
+            <label>Built with
+                <select data-language-filter><option value="">Anything</option></select>
+            </label>
         </div>
+        <p class="visuallyHidden" role="status" data-filter-status></p>
 
-        <template id="category-template">
-            <div class="category">
-                <h2 class="sectionHeading"></h2>
-                <section class="tileContainer"></section>
-            </div>
-        </template>
+        <div data-portfolio></div>
+        <noscript><p class="message">Turn on JavaScript to see the projects.</p></noscript>
+        <p class="message" data-js-warning hidden>The projects could not be loaded. Try reloading the page.</p>
+    </main>
 
-        <template id="tile-template">
-            <section class="tile">
+    <footer class="siteFooter wrap" id="contact">
+        <h2>Contact and links</h2>
+        <div class="socialLinks" data-social-container></div>
+        <p class="footNote">
+            <a href="https://mythicalcuddl.es">mythicalcuddl.es</a>
+            <a href="https://github.com/MythicalCuddles/melissabrennan.dev">Source code for this site</a>
+        </p>
+    </footer>
+
+    <template id="category-template">
+        <section class="category">
+            <h2 class="sectionHeading"></h2>
+            <div class="tileContainer"></div>
+        </section>
+    </template>
+
+    <template id="tile-template">
+        <article class="tile">
+            <div class="tileMedia"></div>
+            <div class="tileBody">
                 <header>
-                    <a class="tileButton">
-                        <h3 class="tileTitle"></h3>
-                        <p class="tileLanguages"></p>
-                        <time></time>
-                    </a>
+                    <h3><a class="tileButton"><span class="tileTitle"></span></a></h3>
+                    <time></time>
                     <p class="tileHeaderNote"></p>
                 </header>
                 <div class="tileContent"></div>
+                <ul class="tileLanguages" aria-label="Built with"></ul>
                 <ul class="tileLinks"></ul>
-            </section>
-        </template>
-    </body>
+            </div>
+        </article>
+    </template>
+</body>
 </html>
