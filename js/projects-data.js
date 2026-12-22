@@ -159,10 +159,21 @@ const portfolioData = {
                     ]
                 },
                 {
-                    title: 'Related Parties Summary',
+                    title: 'CHRNOL',
                     url: null,
                     colorClass: 'tile-tone-12',
-                    fullRow: true,
+                    languages: ['JavaScript', 'Browser Extension'],
+                    description: [
+                        'Companies House company finder. A Microsoft Edge extension that looks up UK company numbers for a list of company names and highlights the matches that need a second look.'
+                    ],
+                    links: [
+                        { type: 'text', text: 'Internal Tool' }
+                    ]
+                },
+                {
+                    title: 'Related Parties Summary',
+                    url: null,
+                    colorClass: 'tile-tone-13',
                     languages: ['Excel', 'VBA'],
                     description: [
                         'An Excel macro that brings director, shareholder and person with significant control (PSC) information together into a single summary of related parties.'
