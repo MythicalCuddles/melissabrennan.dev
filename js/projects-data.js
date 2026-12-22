@@ -209,6 +209,61 @@ const portfolioData = {
             ]
         },
         {
+            title: 'Stationeers Mods & Tools',
+            projects: [
+                {
+                    title: 'Better Chat UI',
+                    url: 'https://github.com/MythicalCuddles/StationeersBetterChatUIMod',
+                    colorClass: 'tile-tone-14',
+                    languages: ['C#', 'Stationeers Mod', 'Fork & Collaboration'],
+                    description: [
+                        'A client-side mod that makes Stationeers multiplayer chat persistent and easier to read. Originally created by JacksonTheMaster.',
+                        'My additions include player colours, day count and days alive in the chat, join and leave pings, and more configuration options.'
+                    ],
+                    links: [
+                        { type: 'link', text: 'Source Code', url: 'https://github.com/MythicalCuddles/StationeersBetterChatUIMod', icon: 'fab fa-github' }
+                    ]
+                },
+                {
+                    title: 'Stationpedia Ascended',
+                    url: 'https://github.com/MythicalCuddles/StationpediaAscended',
+                    colorClass: 'tile-tone-15',
+                    languages: ['C#', 'Stationeers Mod', 'Fork & Collaboration'],
+                    description: [
+                        'A mod that enhances the in-game Stationpedia with tooltips, bug fixes and quality of life improvements. Originally created by FlorpyDorpinator.',
+                        'My changes include exporting Stationpedia pages to Markdown and WikiText, and fixes for guide search results and the Station Planner shortcut.'
+                    ],
+                    links: [
+                        { type: 'link', text: 'Source Code', url: 'https://github.com/MythicalCuddles/StationpediaAscended', icon: 'fab fa-github' }
+                    ]
+                },
+                {
+                    title: 'Stationeers Recipe Generator',
+                    url: 'https://github.com/MythicalCuddles/Stationeers-Recipe-Generator',
+                    colorClass: 'tile-tone-16',
+                    languages: ['Python'],
+                    description: [
+                        'A Python script that builds the craftable items table for the Stationeers wiki from the game&#39;s own data files.'
+                    ],
+                    links: [
+                        { type: 'link', text: 'Source Code', url: 'https://github.com/MythicalCuddles/Stationeers-Recipe-Generator', icon: 'fab fa-github' }
+                    ]
+                },
+                {
+                    title: 'Reference ID Inspector',
+                    url: 'https://github.com/MythicalCuddles/Stationeers-Reference-Inspector',
+                    colorClass: 'tile-tone-17',
+                    languages: ['C#', 'Stationeers Mod'],
+                    description: [
+                        'A read-only overlay mod for finding and inspecting objects in the world, with a heatmap to help track down areas of local lag.'
+                    ],
+                    links: [
+                        { type: 'link', text: 'Source Code', url: 'https://github.com/MythicalCuddles/Stationeers-Reference-Inspector', icon: 'fab fa-github' }
+                    ]
+                }
+            ]
+        },
+        {
             title: 'VRChat',
             projects: [
                 {
