@@ -1,70 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="theme-color" content="#17141f">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Melissa Brennan (MythicalCuddles)</title>
+    <meta name="description" content="Portfolio of Melissa Brennan, known online as MythicalCuddles: websites, tools, games, VRChat worlds and DJ sets.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css?version=7">
+    <script src="js/projects-data.js" defer></script>
+    <script src="js/main.js?version=7" defer></script>
+</head>
+<body class="home">
+    <a class="skipLink" href="#main">Skip to content</a>
 
-        <title>Melissa Brennan // MythicalCuddles</title>
-        <meta name="description" content="The home of Melissa Brennan — developer, creator of virtual worlds, game maker and DJ known online as MythicalCuddles.">
+    <header class="siteHeader wrap">
+        <a class="siteName" href="index.html">Melissa Brennan</a>
+        <nav aria-label="Main">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-        <link rel="stylesheet" href="css/style.css?version=6">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous">
-    </head>
-    <body class="landingPage">
-        <a class="skipLink" href="#about">Skip to introduction</a>
-        <div class="landingShell">
-            <header class="landingHeader">
-                <a class="wordmark" href="index.html" aria-label="Melissa Brennan, home">MB<span>.</span></a>
-                <nav class="siteNav" aria-label="Primary navigation">
-                    <a href="index.html" aria-current="page">About</a>
-                    <a href="projects.html">Projects</a>
-                </nav>
-            </header>
+    <main id="main" class="wrap">
+        <section class="intro">
+            <div>
+                <h1>Melissa Brennan</h1>
+                <p class="lead">I'm a developer, also known as MythicalCuddles. I make websites, tools, games and VRChat worlds, and I play DJ sets.</p>
+                <p class="introLinks">
+                    <a class="button" href="projects.html">See my projects</a>
+                    <a href="https://github.com/MythicalCuddles">GitHub</a>
+                </p>
+            </div>
+            <img src="https://github.com/MythicalCuddles.png?size=480" alt="Melissa's GitHub avatar" width="480" height="480">
+        </section>
 
-            <main class="landingMain" id="about">
-                <div class="avatarFrame">
-                    <img src="https://github.com/MythicalCuddles.png?size=480" alt="MythicalCuddles' GitHub profile avatar" width="480" height="480">
-                    <span class="availability"><i aria-hidden="true"></i> MythicalCuddles</span>
-                </div>
+        <section class="recent" data-recent hidden>
+            <div class="sectionTop">
+                <h2>Recent work</h2>
+                <a href="projects.html">All projects</a>
+            </div>
+            <div class="recentGrid"></div>
+        </section>
+        <noscript><p class="message">Turn on JavaScript to see the projects.</p></noscript>
+        <p class="message" data-js-warning hidden>The projects could not be loaded. Try reloading the page.</p>
+    </main>
 
-                <section class="landingIntro" aria-labelledby="landing-title">
-                    <p class="eyebrow"><span aria-hidden="true"></span> Hello, I'm</p>
-                    <h1 id="landing-title">Melissa<br>Brennan.</h1>
-                    <p class="landingLead">Developer, virtual world creator, game maker and DJ exploring the places where code and creativity meet.</p>
-                    <div class="landingActions">
-                        <a class="primaryAction" href="projects.html">Explore my projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                        <a class="secondaryAction" href="https://github.com/MythicalCuddles" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub profile</a>
-                    </div>
-                </section>
-            </main>
-
-            <section class="landingDetails" aria-label="What I create">
-                <article>
-                    <span>01</span>
-                    <h2>Build</h2>
-                    <p>Websites, open-source tools and personal software projects.</p>
-                </article>
-                <article>
-                    <span>02</span>
-                    <h2>Create</h2>
-                    <p>Games and interactive virtual worlds made with Godot and Unity.</p>
-                </article>
-                <article>
-                    <span>03</span>
-                    <h2>Play</h2>
-                    <p>Trance and happy hardcore DJ sets shared online.</p>
-                </article>
-            </section>
-
-            <footer id="footer" class="landingFooter">
-                <span id="footCenter">
-                    <a target="_blank" rel="noopener noreferrer" href="https://melissabrennan.dev">melissabrennan.dev</a> •
-                    <a target="_blank" rel="noopener noreferrer" href="https://mythicalcuddl.es">mythicalcuddl.es</a><br>
-                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/MythicalCuddles/melissabrennan.dev">Source Code</a>
-                </span>
-            </footer>
-        </div>
-    </body>
+    <footer class="siteFooter wrap" id="contact">
+        <h2>Contact and links</h2>
+        <div class="socialLinks" data-social-container></div>
+        <p class="footNote">
+            <a href="https://mythicalcuddl.es">mythicalcuddl.es</a>
+            <a href="https://github.com/MythicalCuddles/melissabrennan.dev">Source code for this site</a>
+        </p>
+    </footer>
+</body>
 </html>
